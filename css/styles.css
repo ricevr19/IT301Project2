@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #faf9f5;
+    color: #1e1b4b;
+    margin: 0 auto;
+    max-width: 1000px;
+    padding: 0;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+header {
+    background-color: #450084;
+    color: #ffffff;
+    background-position: center;
+    padding: 30px 0;
+    text-align: center;
+    border-bottom: 4px solid #cbb677;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1{
+    font-family: "Love Ya Like A Sister", cursive, sans-serif;
+    color: #cbb677;
+}
+
+nav {
+    padding: 10px;
+    margin-bottom: 40px;
+    position: sticky;
+    top: 0;
+    margin: 0;
+}
+
+nav a {
+    color: #faf9f5;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #cbb677;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+main {
+    padding: 1rem;
+}
+
+section {
+    background-color: #e2e8f0;
+    padding: 0.5rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+section h2{
+    font-family: "Love Ya Like A Sister", cursive, sans-serif;
+    color: #450084;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+section h3 {
+    color: #450084;
+    margin: 1rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+article {
+    background-color: #450084;
+    border: 1px solid #cbb677;
+    color: #faf9f5;
+    padding: 1rem;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: 20px auto;
+    box-shadow: 0 4px 6px goldenrod;
+}
+
+article h2 {
+    margin-bottom: 15px;
+    color: #cbb677;
+}
+
+article h2 a {
+    color: #cbb677;
+    text-decoration: none;
+}
+
+article h2 a:hover {
+    text-decoration: underline;
+}
+
+article ol {
+    padding-left: 1rem;
+}
+
+article li {
+    margin-bottom: 0.5rem;
+}
+
+/* Metric Counters*/
+.number {
+    font-weight: bold;
+    color: #450084;
+    font-family: "Love Ya Like A Sister", cursive, sans-serif;
+    margin-top: 1rem;
+}
+
+label {
+    display: inline-block;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #faf9f5;
+    resize: vertical;
+    min-height: 20px;
+}
+
+button {
+    background-color: #450084;
+    color: #cbb677;
+    border: 2px solid #cbb677;
+    padding: 0.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    font-weight: bold;
+    background-color: #2d0057;
+    color:#ffffff;
+    padding: 0.4rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: #faf9f5;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #450084;
+    color: #ffffff;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:hover {
+    background-color: #f8fafc;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    color: #64748b;
+    background-color: #450084;
+    border-top: 4px solid #cbb677;
+    margin-top: 4rem;
+}
+
+/* Responsive query for smaller screens */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        gap: 10px;
+        justify-content: center;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
