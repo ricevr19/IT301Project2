@@ -26,9 +26,8 @@ function clickReserve(event){
 if (foodsearchBtn){
     foodsearchBtn.addEventListener('click', clickFoodSearch);
 }
-
 if (reserveBtn){
-    foodsearchBtn.addEventListener('click', clickReserve);
+    reserveBtn.addEventListener('click', clickReserve);
 }
 
 
