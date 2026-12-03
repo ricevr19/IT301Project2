@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Faculty Portal</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Food Search</a></li>
+                <li><a href="account.html">Profile</a></li>
+                <li><a href="faculty.html">Faculty Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section>
+            <h2>Campus Metrics</h2>
+            <div class="number">000</div>
+            <p>Total Pickups</p>
+            <div class="number">000</div>
+            <p>Abandoned Pickups</p>
+            <div class="number">000</div>
+            <p>Claim Success Rate</p>
+        </section>
+
+        <section class="food-form">
+            <h2>Post Reservation</h2>
+            <label for="event-name">Event Name:</label>
+            <input type="text" id="event-name" placeholder="ex: CISE Fair" required><br>
+            <label for="room">Room:</label>
+            <input type="text"id="location" min="1" placeholder="ex: EnGeo" required><br>
+            <label for="room">Room Number:</label>
+            <input type="number"id="location" placeholder="ex: 2020" required><br>
+            <label for="date">Date:</label>
+            <input type="date" id="date" min="1" required><br>
+            <label for="time">Event End Time:</label>
+            <input type="time"id="time" required><br>
+            <label for="pickup">Menu Items Available</label>
+            <textarea id="pickup" placeholder="Additional pickup instructions listed here"></textarea><br><br>
+
+            <label for="food-desc">Menu Items Available</label>
+            <textarea id="food-desc" placeholder="List main dishes and sides"></textarea>
+            <!-- Placeholder for menu items, will be a dropdown menu later. -->
+
+            <h3>Dietary & Allergen Information (check all that apply)</h3>
+            <label><input type="checkbox" name="diet" value="vegetarian"> Vegetarian</label>
+            <label><input type="checkbox" name="diet" value="vegan"> Vegan</label>
+            <label><input type="checkbox" name="diet" value="gluten-free"> Gluten-Free</label>
+            <label><input type="checkbox" name="diet" value="nut-free"> Nut-Free</label>
+            <label><input type="checkbox" name="diet" value="dairy-free"> Dairy-Free</label>
+            <label><input type="checkbox" name="diet" value="halal"> Halal</label>
+
+            <button>Publish Listing</button>
+        </section>
+
+        <section>
+            <h2>Active Reservations</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Email</th>
+                        <th>Pickup Code</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>x</td>
+                        <td>x</td>
+                        <td>x</td>
+                        <td>x</td>
+                        <td>x</td>
+                        <td>
+                            <button>Delete</button>
+                            <button>Mark Unclaimed</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>y</td>
+                        <td>y</td>
+                        <td>y</td>
+                        <td>y</td>
+                        <td>y</td>
+                        <td>
+                            <button>Delete</button>
+                            <button>Mark Unclaimed</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>z</td>
+                        <td>z</td>
+                        <td>z</td>
+                        <td>z</td>
+                        <td>z</td>
+                        <td>
+                            <button>Delete</button>
+                            <button>Mark Unclaimed</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        © 2026 Pass the Plate
+    </footer>
+</body>
+</html>

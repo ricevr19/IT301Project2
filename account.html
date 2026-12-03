@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Profile</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Food Search</a></li>
+                <li><a href="account.html">Profile</a></li>
+                <li><a href="faculty.html">Faculty Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <label for="email">Email:</label><br>
+            <label for="account-type">Account Type:</label><br>
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" placeholder="(540) 555-0199" required><br>  
+        </section>
+
+        <section hidden>
+            <!-- Placeholder for later javascript, intent is for content to be hidden unless student account -->
+           <h3>Dietary & Allergen Preferences</h3>
+           <label><input type="checkbox"> Vegetarian Only</label>
+          <label><input type="checkbox"> Vegan Only</label>
+          <label><input type="checkbox"> Gluten-Free</label>
+          <label><input type="checkbox"> Peanut / Tree Nut Allergy</label>
+          <label><input type="checkbox"> Dairy-Free</label>
+          <label><input type="checkbox"> Halal</label>
+        </section>
+
+        <button>Save Profile</button>
+    </main>
+    <footer>
+        © 2026 Pass the Plate
+    </footer>
+</body>
+</html>
