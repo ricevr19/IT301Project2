@@ -4,8 +4,8 @@ const reserveBtn = document.getElementById('reserveBtn');
 const createdNum = document.getElementById('createdNum');
 const rescuedNum = document.getElementById('rescuedNum');
 
-let createdNum = 0;
-let rescuedNum = 0;
+let currcreatedNum = 0;
+let currrescuedNum = 0;
 
 
 // login const
