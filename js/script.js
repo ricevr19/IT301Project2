@@ -80,6 +80,10 @@ async function handleLogin() {
     }
 }
 
+if (log) {
+    log.addEventListener("click", handleLogin);
+}
+
 // index scripts here
 function handleAuthState(user) {
     if (typeof db === "undefined") return;
@@ -128,6 +132,11 @@ function clickFoodSearch() {
 function clickReserve() {
     window.location.href = "faculty.html";
 }
+
+if (typeof auth !== "undefined") {
+    auth.onAuthStateChanged(handleAuthState);
+}
+
 if (foodsearchBtn) {
     foodsearchBtn.addEventListener("click", clickFoodSearch);
 }
@@ -264,14 +273,6 @@ function renderReservationTable(snap) {
 if (typeof db !== "undefined") {
     if (menuDrop) db.collection("menuItems").get().then(loadMenuItems);
     if (reserveTable) db.collection("reservation").onSnapshot(renderReservationTable);
-}
-
-if (typeof auth !== "undefined") {
-    auth.onAuthStateChanged(handleAuthState);
-}
-
-if (log) {
-    log.addEventListener("click", handleLogin);
 }
 
 if (dropButton) {
