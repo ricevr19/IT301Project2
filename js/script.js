@@ -5,6 +5,42 @@
 // - SECURITY & AUTH
 // - LOW OPTIONAL PRIORITY: PROFILE
 
+// index const
+const foodsearchBtn = document.getElementById('foodsearchBtn');
+const reserveBtn = document.getElementById('reserveBtn');
+const createdNum = document.getElementById('createdNum');
+const rescuedNum = document.getElementById('rescuedNum');
+
+let currcreatedNum = 0;
+let currrescuedNum = 0;
+
+
+// login const
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const log = document.getElementById('log');
+const message = document.getElementById('message');
+
+
+
+// profile const
+
+// search const 
+const listingsBox = document.getElementById('listingsBox');
+
+// portal const
+const dropButton = document.querySelector(".dropButton");
+const menuDrop = document.getElementById("menuDrop");
+const searchInput = document.getElementById("search");
+const publishButton = document.getElementById("publishButton");
+const eventNameInput = document.getElementById("event-name");
+const roomInput = document.getElementById("location");
+const roomNumInput = document.getElementById("roomnum");
+const dateInput = document.getElementById("date");
+const timeInput = document.getElementById("time");
+const reserveTable = document.getElementById("reservetable");
+
+let selectedMenuItem = "";
 
 // login scripts here
 const firebaseConfig = {
@@ -43,52 +79,6 @@ async function handleLogin() {
         if (message) message.textContent = "Login failed. Check your email and password.";
     }
 }
-
-if (typeof auth !== "undefined") {
-    auth.onAuthStateChanged(handleAuthState);
-}
-
-
-if (log) {
-    log.addEventListener("click", handleLogin);
-}
-
-// index const
-const foodsearchBtn = document.getElementById('foodsearchBtn');
-const reserveBtn = document.getElementById('reserveBtn');
-const createdNum = document.getElementById('createdNum');
-const rescuedNum = document.getElementById('rescuedNum');
-
-let currcreatedNum = 0;
-let currrescuedNum = 0;
-
-
-// login const
-const email = document.getElementById('email');
-const password = document.getElementById('password');
-const log = document.getElementById('log');
-const message = document.getElementById('message');
-
-
-
-// profile const
-
-// search const 
-const listingsBox = document.getElementById('listingsBox');
-
-// portal const
-const dropButton = document.querySelector(".dropButton");
-const menuDrop = document.getElementById("menuDrop");
-const searchInput = document.getElementById("search");
-const publishButton = document.getElementById("publishButton");
-const eventNameInput = document.getElementById("event-name");
-const roomInput = document.getElementById("location");
-const roomNumInput = document.getElementById("roomnum");
-const dateInput = document.getElementById("date");
-const timeInput = document.getElementById("time");
-const reserveTable = document.getElementById("reservetable");
-
-let selectedMenuItem = "";
 
 // index scripts here
 function handleAuthState(user) {
@@ -274,6 +264,14 @@ function renderReservationTable(snap) {
 if (typeof db !== "undefined") {
     if (menuDrop) db.collection("menuItems").get().then(loadMenuItems);
     if (reserveTable) db.collection("reservation").onSnapshot(renderReservationTable);
+}
+
+if (typeof auth !== "undefined") {
+    auth.onAuthStateChanged(handleAuthState);
+}
+
+if (log) {
+    log.addEventListener("click", handleLogin);
 }
 
 if (dropButton) {
