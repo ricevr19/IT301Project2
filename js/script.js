@@ -87,6 +87,13 @@ if ((createdNum || rescuedNum) && typeof db !== "undefined") {
     db.collection("reservation").onSnapshot(updateIndexCounters);
 }
 
+function clickFoodSearch() {
+    window.location.href = "search.html";
+}
+
+function clickReserve() {
+    window.location.href = "faculty.html";
+}
 if (foodsearchBtn) {
     foodsearchBtn.addEventListener("click", clickFoodSearch);
 }
