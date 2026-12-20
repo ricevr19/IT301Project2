@@ -5,21 +5,6 @@
 // - SECURITY & AUTH
 // - LOW OPTIONAL PRIORITY: PROFILE
 
-// index const
-const foodsearchBtn = document.getElementById('foodsearchBtn');
-const reserveBtn = document.getElementById('reserveBtn');
-const createdNum = document.getElementById('createdNum');
-const rescuedNum = document.getElementById('rescuedNum');
-
-let currcreatedNum = 0;
-let currrescuedNum = 0;
-
-
-// login const
-const email = document.getElementById('email');
-const password = document.getElementById('password');
-const log = document.getElementById('log');
-const message = document.getElementById('message');
 
 // login scripts here
 const firebaseConfig = {
@@ -62,6 +47,22 @@ async function handleLogin() {
 if (log) {
     log.addEventListener("click", handleLogin);
 }
+
+// index const
+const foodsearchBtn = document.getElementById('foodsearchBtn');
+const reserveBtn = document.getElementById('reserveBtn');
+const createdNum = document.getElementById('createdNum');
+const rescuedNum = document.getElementById('rescuedNum');
+
+let currcreatedNum = 0;
+let currrescuedNum = 0;
+
+
+// login const
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const log = document.getElementById('log');
+const message = document.getElementById('message');
 
 
 
