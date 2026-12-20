@@ -120,24 +120,22 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-log.addEventListener('click', async () => {
-    try {
-        const cred = await auth.signInWithEmailAndPassword(
-            email.value.trim(), password.value);
+async function handleLogin() {
+    if (typeof auth === "undefined" || typeof db === "undefined") return;
 
-        const uid = cred.user.uid;
-        console.log(cred);
-        const userDoc = await db.collection("users").doc(uid).get();
-        const role = userDoc.data().role;
-        if (role === "faculty") {
-            window.location.href = "faculty.html";
-        } else {
-            window.location.href = "search.html";
-        }
+    try {
+        const cred = await auth.signInWithEmailAndPassword(email.value.trim(), password.value);
+        const userDoc = await db.collection("users").doc(cred.user.uid).get();
+        const role = userDoc.exists ? userDoc.data().role : "student";
+        window.location.href = role === "faculty" ? "faculty.html" : "search.html";
     } catch (error) {
-        message.textContent = "Login failed. Check your details.";
+        if (message) message.textContent = "Login failed. Check your email and password.";
     }
-})
+}
+
+if (log) {
+    log.addEventListener("click", handleLogin);
+}
 // profile scripts here
 
 // search scripts here
