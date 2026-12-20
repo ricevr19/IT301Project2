@@ -44,6 +44,11 @@ async function handleLogin() {
     }
 }
 
+if (typeof auth !== "undefined") {
+    auth.onAuthStateChanged(handleAuthState);
+}
+
+
 if (log) {
     log.addEventListener("click", handleLogin);
 }
@@ -103,10 +108,6 @@ function handleAuthState(user) {
     } else if (facultyLink) {
         facultyLink.parentElement.style.display = "none";
     }
-}
-
-if (typeof auth !== "undefined") {
-    auth.onAuthStateChanged(handleAuthState);
 }
 
 function updateIndexCounters(snap) {
