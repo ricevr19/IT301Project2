@@ -21,6 +21,48 @@ const password = document.getElementById('password');
 const log = document.getElementById('log');
 const message = document.getElementById('message');
 
+// login scripts here
+const firebaseConfig = {
+
+    apiKey: "AIzaSyBAo9He7buy_k9pTaTybAzncIeR0B7thkg",
+
+    authDomain: "p2p-project-90b07.firebaseapp.com",
+
+    projectId: "p2p-project-90b07",
+
+    storageBucket: "p2p-project-90b07.firebasestorage.app",
+
+    messagingSenderId: "727612253865",
+
+    appId: "1:727612253865:web:39a35d86137ef0efbaebb8"
+
+};
+
+
+// Connect to Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Connect to Firestore
+const db = firebase.firestore();
+const auth = firebase.auth();
+
+async function handleLogin() {
+    if (typeof auth === "undefined" || typeof db === "undefined") return;
+
+    try {
+        const cred = await auth.signInWithEmailAndPassword(email.value.trim(), password.value);
+        const userDoc = await db.collection("users").doc(cred.user.uid).get();
+        const role = userDoc.exists ? userDoc.data().role : "student";
+        window.location.href = role === "faculty" ? "faculty.html" : "search.html";
+    } catch (error) {
+        if (message) message.textContent = "Login failed. Check your email and password.";
+    }
+}
+
+if (log) {
+    log.addEventListener("click", handleLogin);
+}
+
 
 
 // profile const
@@ -102,47 +144,6 @@ if (reserveBtn) {
 }
 
 
-// login scripts here
-const firebaseConfig = {
-
-    apiKey: "AIzaSyBAo9He7buy_k9pTaTybAzncIeR0B7thkg",
-
-    authDomain: "p2p-project-90b07.firebaseapp.com",
-
-    projectId: "p2p-project-90b07",
-
-    storageBucket: "p2p-project-90b07.firebasestorage.app",
-
-    messagingSenderId: "727612253865",
-
-    appId: "1:727612253865:web:39a35d86137ef0efbaebb8"
-
-};
-
-
-// Connect to Firebase
-firebase.initializeApp(firebaseConfig);
-
-// Connect to Firestore
-const db = firebase.firestore();
-const auth = firebase.auth();
-
-async function handleLogin() {
-    if (typeof auth === "undefined" || typeof db === "undefined") return;
-
-    try {
-        const cred = await auth.signInWithEmailAndPassword(email.value.trim(), password.value);
-        const userDoc = await db.collection("users").doc(cred.user.uid).get();
-        const role = userDoc.exists ? userDoc.data().role : "student";
-        window.location.href = role === "faculty" ? "faculty.html" : "search.html";
-    } catch (error) {
-        if (message) message.textContent = "Login failed. Check your email and password.";
-    }
-}
-
-if (log) {
-    log.addEventListener("click", handleLogin);
-}
 // profile scripts here
 
 // search scripts here
