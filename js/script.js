@@ -89,18 +89,31 @@ function handleAuthState(user) {
     if (typeof db === "undefined") return;
 
     const facultyLink = document.querySelector('a[href="faculty.html"]');
+    const facultySection = reserveBtn ? reserveBtn.closest("section") : null;
     const loginLink = document.getElementById("login");
+    const onFacultyPage = window.location.pathname.endsWith("faculty.html");
+
+    function applyRoleUI(role) {
+        const isFaculty = role === "faculty";
+        if (!isFaculty) {
+            if (facultyLink) facultyLink.parentElement.style.display = "none";
+            if (facultySection) facultySection.style.display = "none";
+            if (onFacultyPage) window.location.href = "search.html";
+        } else {
+            if (facultyLink) facultyLink.parentElement.style.display = "";
+            if (facultySection) facultySection.style.display = "";
+        }
+    }
 
     if (user) {
         if (loginLink) loginLink.textContent = "Log Out";
         db.collection("users").doc(user.uid).get().then((doc) => {
             const role = doc.exists ? doc.data().role : "student";
-            if (role !== "faculty" && facultyLink) {
-                facultyLink.parentElement.style.display = "none";
-            }
+            applyRoleUI(role);
         });
-    } else if (facultyLink) {
-        facultyLink.parentElement.style.display = "none";
+    } else {
+        applyRoleUI("guest");
+        if (onFacultyPage) window.location.href = "login.html";
     }
 }
 
